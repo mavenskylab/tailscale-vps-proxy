@@ -1,0 +1,9 @@
+pre-commit:
+  commands:
+    biome:
+      run: bunx biome check --write --staged --no-errors-on-unmatched
+      stage_fixed: true
+    syncpack:
+      glob: "{package.json,**/package.json,bun.lock}"
+      run: bunx syncpack format && bunx syncpack fix && bun install --lockfile-only && git add -- package.json ':(glob)**/package.json' bun.lock
+      stage_fixed: true

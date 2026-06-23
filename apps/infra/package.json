@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/package",
+  "name": "@tailscale-vps-proxy/infra",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "build": "bun run typecheck",
+    "deploy": "bun run infisical --command='bun ./src/sst.ts deploy'",
+    "diff": "bun run infisical --command='bun ./src/sst.ts diff'",
+    "infisical": "infisical run --path=/apps/infra",
+    "remove": "bun run infisical --command='bun ./src/sst.ts remove'",
+    "sst": "bun ./src/sst.ts",
+    "tsc": "bunx --bun tsc",
+    "typecheck": "bun run tsc --noEmit"
+  },
+  "dependencies": {
+    "@pulumi/aws": "7.33.0",
+    "@pulumi/pulumi": "3.246.0",
+    "sst": "3.19.3",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@tailscale-vps-proxy/repo": "workspace:*"
+  }
+}

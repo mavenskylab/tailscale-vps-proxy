@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+
+node_modules
+.turbo
+.sst
+dist
+bun.lockb
+
+*.tsbuildinfo
+sst-env.d.ts
+**/sst-env.d.ts

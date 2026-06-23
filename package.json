@@ -1,0 +1,47 @@
+{
+  "name": "@tailscale-vps-proxy/monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "biome": "bunx --bun biome check --write && bun run syncpack format && bun run syncpack fix",
+    "biome:check": "bunx --bun biome check && bun run syncpack format --check && bun run syncpack lint",
+    "biome:ci": "bunx --bun biome ci && bun run syncpack format --check && bun run syncpack lint",
+    "build": "bun run turbo run build",
+    "deploy": "bun run --filter @tailscale-vps-proxy/infra deploy",
+    "diff": "bun run --filter @tailscale-vps-proxy/infra diff",
+    "format": "bunx --bun biome format --write && bun run syncpack format",
+    "format:check": "bunx --bun biome format && bun run syncpack format --check",
+    "lint": "bunx --bun biome lint --write && bun run syncpack fix",
+    "lint:check": "bunx --bun biome lint && bun run syncpack lint",
+    "preinstall": "bun scripts/preinstall.ts",
+    "prepare": "bunx --bun lefthook install --reset-hooks-path",
+    "remove": "bun run --filter @tailscale-vps-proxy/infra remove",
+    "syncpack": "bunx --bun syncpack",
+    "turbo": "bunx --bun turbo",
+    "typecheck": "bun run turbo run typecheck"
+  },
+  "packageManager": "bun@1.3.14",
+  "catalog": {
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.0",
+    "@infisical/cli": "0.43.96",
+    "@pulumi/aws": "7.33.0",
+    "@pulumi/pulumi": "3.246.0",
+    "@tailscale-vps-proxy/repo": "workspace:*",
+    "@types/bun": "1.3.14",
+    "@types/node": "25.9.1",
+    "lefthook": "2.1.9",
+    "syncpack": "15.3.2",
+    "turbo": "2.9.18",
+    "typescript": "6.0.3"
+  },
+  "trustedDependencies": [
+    "@infisical/cli"
+  ]
+}

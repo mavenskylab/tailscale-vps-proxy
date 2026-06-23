@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/turbo/schema.json",
+  "concurrency": "100%",
+  "remoteCache": {
+    "enabled": true,
+    "uploadTimeout": 0
+  },
+  "globalPassThroughEnv": ["npm_config_user_agent"],
+  "tasks": {
+    "//#biome": {
+      "cache": false
+    },
+    "//#biome:check": {},
+    "//#biome:ci": {},
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", "*.tsbuildinfo"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    }
+  },
+  "ui": "tui"
+}

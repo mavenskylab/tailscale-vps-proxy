@@ -1,0 +1,9 @@
+{
+  "name": "@tailscale-vps-proxy/repo",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./tsconfig": "./tsconfig.json",
+    "./tsconfig/base": "./tsconfig/tsconfig.base.json"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "paths": {
+      "#/*": ["./src/*"]
+    }
+  },
+  "extends": "@tailscale-vps-proxy/repo/tsconfig",
+  "include": ["src", "../../sst.config.ts"]
+}
